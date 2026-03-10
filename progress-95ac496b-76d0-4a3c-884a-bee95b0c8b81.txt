@@ -11,12 +11,15 @@ Started: 2026-03-09
 - **Nav script**: Always include `<script src="assets/js/nav.js"></script>` just before `</body>`.
 - **macOS grep**: Use `-E` flag for extended regex, NOT `-P` (Perl regex not available on macOS).
 - **Test structure**: Per-story test scripts named `test-us00N.sh`. Do NOT use `set -euo pipefail` — use manual `check()` pattern instead to capture exit codes properly.
-- **CSS structure**: Append new sections to `styles.css` using `cat >>`. File has: Reset → Typography → Layout → Nav → Buttons → Cards → Footer → Responsive → Hero → Cards Grid → Hizmetler Özet → Ekip Özet → İletişim CTA.
+- **CSS structure**: Append new sections to `styles.css` using `cat >>`. File has: Reset → Typography → Layout → Nav → Buttons → Cards → Footer → Responsive → Hero → Cards Grid → Hizmetler Özet → Ekip Özet → İletişim CTA → Hero Mini → Hizmetler Detay.
 - **Color palette**: Primary green `#2e7d32`, light `#4caf50`, dark `#1b5e20`. White `#ffffff`.
 - **Section classes**: Each section has a semantic class (e.g., `ekip-ozet`, `iletisim-cta`) plus `.section` for padding. Use BEM-like naming: `section__subcomponent`.
 - **Doctor cards**: Use `class="card doktor-kart"` — combining base `.card` with BEM modifier `.doktor-kart`. Inner elements: `.doktor-kart__foto`, `.doktor-kart__isim`, `.doktor-kart__unvan`.
 - **CTA sections on dark bg**: Override `.btn-primary` inside dark section: white bg, dark text. Override `.btn-secondary`: white border, white text.
 - **placehold.co for imgs**: Use `https://placehold.co/WxH/bgcolor/textcolor?text=Label` for placeholder images.
+- **Hero Mini pattern**: For inner pages, use `.hero-mini` (300px height green gradient) instead of full `.hero` (min-height: 100vh). Hero mini has `.hero-mini__content`, `.hero-mini__title`, `.hero-mini__subtitle`.
+- **Service detail cards**: `.hizmet-detay-kart` uses flexbox (icon + content). Modifier `.hizmet-detay-kart--acil` for red accent. List uses `.hizmet-detay-kart__liste` with ✓ pseudo-element checkmarks.
+- **2-col grid for inner pages**: `grid-template-columns: repeat(2, 1fr)` at 900px+, last odd card spans full width via `article:last-child { grid-column: 1 / -1 }`.
 
 ---
 
@@ -45,5 +48,25 @@ Started: 2026-03-09
 - **Files changed**: `index.html` (team + CTA sections updated), `assets/css/styles.css` (ekip-ozet + iletisim-cta styles appended), `test-us004.sh` (new)
 - **Commit**: `740d04e` feat: US-004 - index.html — Ekip özeti ve İletişim CTA bölümleri
 - **Learnings**: When overriding btn styles inside dark-bg sections, scope by parent selector (`.iletisim-cta .btn-primary`). placehold.co format: `WxH/bgHex/textHex?text=Label`.
+
+---
+
+## 2026-03-10 - US-005: hizmetler.html — Hizmetler sayfası (tüm 5 hizmet)
+
+- **Created**: `hizmetler.html` with full page structure (nav, hero-mini, 5 service cards, CTA, footer)
+- **Nav active link**: `<a href="hizmetler.html" class="active">` set correctly
+- **Hero mini**: `.hero-mini` section, 300px height, green gradient, Turkish subtitle
+- **5 service cards**: `.hizmet-detay-kart` with emoji icon, title, 2-3 sentence description, `<ul>` list of 5 items each
+  - 🩺 Genel Muayene
+  - 💉 Aşılama ve Koruyucu Sağlık
+  - 🔬 Cerrahi Operasyonlar
+  - 🦷 Diş Tedavisi
+  - 🚨 Acil Servis (with red accent `.hizmet-detay-kart--acil`)
+- **Layout**: Single column mobile, 2-column grid at 900px+, last card spans full width
+- **CSS added**: `.hero-mini` (300px height), `.hizmet-detay-kart`, `.hizmetler-detay__grid`, `.hizmetler-detay__cta` + responsive rules
+- **Test script**: `test-us005.sh` — 18 acceptance criteria checks, all passing
+- **Files changed**: `hizmetler.html` (new), `assets/css/styles.css` (hero-mini + hizmet-detay-kart styles), `test-us005.sh` (new)
+- **Commit**: `76077db` feat: US-005 - hizmetler.html — Hizmetler sayfası (tüm 5 hizmet)
+- **Learnings**: For inner pages, use `.hero-mini` instead of full hero. Use `article:last-child { grid-column: 1 / -1 }` to span odd card in 2-col grid.
 
 ---
