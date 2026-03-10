@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İletişim — VetKlinik</title>
+  <meta name="description" content="VetKlinik ile iletişime geçin. Adres, telefon, e-posta ve iletişim formu." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav" role="navigation" aria-label="Ana navigasyon">
+    <div class="container nav__inner">
+      <a href="index.html" class="nav__logo">🐾 VetKlinik</a>
+      <button class="nav__hamburger" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="nav-links">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav__links" id="nav-links">
+        <li><a href="index.html">Ana Sayfa</a></li>
+        <li><a href="hizmetler.html">Hizmetler</a></li>
+        <li><a href="ekibimiz.html">Ekibimiz</a></li>
+        <li><a href="iletisim.html" class="active">İletişim</a></li>
+      </ul>
+    </div>
+  </nav>
+  <!-- ===== END NAVIGATION ===== -->
+
+  <main>
+
+    <!-- Hero Mini -->
+    <section class="hero-mini">
+      <div class="container hero-mini__content">
+        <h1 class="hero-mini__title">İletişim</h1>
+        <p class="hero-mini__subtitle">Sorularınız için bize ulaşın. Size en kısa sürede dönüş yaparız.</p>
+      </div>
+    </section>
+
+    <!-- İletişim Grid: Form + Bilgiler + Harita -->
+    <section class="section iletisim-section">
+      <div class="container">
+        <h2 class="section__baslik">Bize Ulaşın</h2>
+        <p class="section__alt-baslik">Randevu almak, bilgi edinmek veya herhangi bir konuda yardım için iletişim formunu doldurun.</p>
+
+        <div class="iletisim-grid">
+
+          <!-- İletişim Formu -->
+          <div class="iletisim-grid__form">
+            <h3 class="iletisim-grid__baslik">Mesaj Gönderin</h3>
+
+            <!-- Başarı Mesajı (gizli) -->
+            <div id="form-success" class="form-success" role="alert" aria-live="polite" style="display:none;">
+              ✅ Teşekkürler! Mesajınız başarıyla gönderildi. En kısa sürede size dönüş yapacağız.
+            </div>
+
+            <form id="iletisim-form" class="iletisim-form" novalidate>
+              <div class="form-group">
+                <label for="ad-soyad">Ad Soyad <span class="form-required">*</span></label>
+                <input
+                  type="text"
+                  id="ad-soyad"
+                  name="ad-soyad"
+                  placeholder="Adınız ve soyadınız"
+                  required
+                  autocomplete="name"
+                />
+                <span class="form-error" id="error-ad-soyad" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="eposta">E-posta <span class="form-required">*</span></label>
+                <input
+                  type="email"
+                  id="eposta"
+                  name="eposta"
+                  placeholder="ornek@email.com"
+                  required
+                  autocomplete="email"
+                />
+                <span class="form-error" id="error-eposta" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="telefon">Telefon <span class="form-required">*</span></label>
+                <input
+                  type="tel"
+                  id="telefon"
+                  name="telefon"
+                  placeholder="(0212) 000 00 00"
+                  required
+                  autocomplete="tel"
+                />
+                <span class="form-error" id="error-telefon" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="mesaj">Mesajınız <span class="form-required">*</span></label>
+                <textarea
+                  id="mesaj"
+                  name="mesaj"
+                  rows="5"
+                  placeholder="Mesajınızı buraya yazın..."
+                  required
+                ></textarea>
+                <span class="form-error" id="error-mesaj" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn-primary">Gönder</button>
+            </form>
+          </div>
+
+          <!-- İletişim Bilgileri -->
+          <div class="iletisim-grid__bilgi">
+            <h3 class="iletisim-grid__baslik">Klinik Bilgileri</h3>
+
+            <ul class="iletisim-bilgi-listesi">
+              <li class="iletisim-bilgi-listesi__item">
+                <span class="iletisim-bilgi-listesi__ikon" aria-hidden="true">📍</span>
+                <div>
+                  <strong>Adres</strong>
+                  <p id="klinik-adres">Örnek Mahallesi, Klinik Caddesi No:1<br>Kadıköy, İstanbul 34710</p>
+                </div>
+              </li>
+              <li class="iletisim-bilgi-listesi__item">
+                <span class="iletisim-bilgi-listesi__ikon" aria-hidden="true">📞</span>
+                <div>
+                  <strong>Telefon</strong>
+                  <p id="klinik-telefon"><a href="tel:+902120000000">(0212) 000 00 00</a></p>
+                </div>
+              </li>
+              <li class="iletisim-bilgi-listesi__item">
+                <span class="iletisim-bilgi-listesi__ikon" aria-hidden="true">✉️</span>
+                <div>
+                  <strong>E-posta</strong>
+                  <p id="klinik-eposta"><a href="mailto:info@vetklinik.com">info@vetklinik.com</a></p>
+                </div>
+              </li>
+              <li class="iletisim-bilgi-listesi__item">
+                <span class="iletisim-bilgi-listesi__ikon" aria-hidden="true">🕐</span>
+                <div>
+                  <strong>Çalışma Saatleri</strong>
+                  <p>
+                    Pazartesi – Cuma: 08:00 – 19:00<br>
+                    Cumartesi: 09:00 – 17:00<br>
+                    Pazar: Kapalı (Acil Hat: 7/24)
+                  </p>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Google Maps Placeholder -->
+            <div class="maps-placeholder">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3011.671946065!2d29.02793!3d40.990269!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDU5JzI1LjAiTiAyOcKwMDEnNDEuNiJF!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str"
+                width="100%"
+                height="300"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="VetKlinik Konum"
+              ></iframe>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <h4>🐾 VetKlinik</h4>
+          <p>Sevdiklerinize en iyi veteriner hizmetini sunmak için buradayız. Modern ekipman, uzman kadro.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Hızlı Bağlantılar</h4>
+          <a href="index.html">Ana Sayfa</a>
+          <a href="hizmetler.html">Hizmetler</a>
+          <a href="ekibimiz.html">Ekibimiz</a>
+          <a href="iletisim.html">İletişim</a>
+        </div>
+        <div class="footer__col">
+          <h4>İletişim</h4>
+          <p>📍 Örnek Mah. Klinik Cd. No:1, İstanbul</p>
+          <p>📞 (0212) 000 00 00</p>
+          <p>✉️ info@vetklinik.com</p>
+          <p>🕐 Acil Hat: 7/24</p>
+        </div>
+      </div>
+      <div class="footer__copy">
+        <p>&copy; 2024 VetKlinik. Tüm hakları saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- ===== END FOOTER ===== -->
+
+  <script src="assets/js/nav.js"></script>
+  <script src="assets/js/form.js"></script>
+</body>
+</html>

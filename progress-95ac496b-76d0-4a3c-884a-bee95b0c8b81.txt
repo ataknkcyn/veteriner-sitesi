@@ -1,0 +1,134 @@
+# Progress Log
+Run: 95ac496b-76d0-4a3c-884a-bee95b0c8b81
+Task: Veteriner klinik websitesi — Vanilla HTML/CSS/JS, 4 sayfa, Türkçe içerik
+Started: 2026-03-09
+
+## Codebase Patterns
+
+- **Static HTML**: No build step. Validate with `bash test.sh` (23 general checks) and per-story `test-us00N.sh`.
+- **CSS Variables**: All colors/spacing in `:root` block in `assets/css/styles.css`. Use `var(--color-primary)` etc.
+- **Nav template**: `nav-template.html` has copy-paste nav+footer. Set `class="active"` on current page's `<a>` tag.
+- **Nav script**: Always include `<script src="assets/js/nav.js"></script>` just before `</body>`.
+- **macOS grep**: Use `-E` flag for extended regex, NOT `-P` (Perl regex not available on macOS).
+- **Test structure**: Per-story test scripts named `test-us00N.sh`. Do NOT use `set -euo pipefail` — use manual `check()` pattern instead to capture exit codes properly.
+- **CSS structure**: Append new sections to `styles.css` using `cat >>`. File has: Reset → Typography → Layout → Nav → Buttons → Cards → Footer → Responsive → Hero → Cards Grid → Hizmetler Özet → Ekip Özet → İletişim CTA → Hero Mini → Hizmetler Detay → Misyon/Vizyon → Ekip Grid → Doktor Profil Kart → İletişim Sayfası.
+- **Color palette**: Primary green `#2e7d32`, light `#4caf50`, dark `#1b5e20`. White `#ffffff`.
+- **Section classes**: Each section has a semantic class (e.g., `ekip-ozet`, `iletisim-cta`) plus `.section` for padding. Use BEM-like naming: `section__subcomponent`.
+- **Doctor cards**: Use `class="card doktor-kart"` on index.html. On ekibimiz.html use `class="doktor-profil-kart"` (full-detail card). Inner: `__foto-wrapper`, `__foto`, `__icerik`, `__isim`, `__unvan`, `__uzmanlik`, `__biyografi`, `__etiketler`.
+- **CTA sections on dark bg**: Override `.btn-primary` inside dark section: white bg, dark text. Override `.btn-secondary`: white border, white text.
+- **placehold.co for imgs**: Use `https://placehold.co/WxH/bgcolor/textcolor?text=Label` for placeholder images.
+- **Hero Mini pattern**: For inner pages, use `.hero-mini` (300px height green gradient) instead of full `.hero` (min-height: 100vh). Hero mini has `.hero-mini__content`, `.hero-mini__title`, `.hero-mini__subtitle`.
+- **Service detail cards**: `.hizmet-detay-kart` uses flexbox (icon + content). Modifier `.hizmet-detay-kart--acil` for red accent. List uses `.hizmet-detay-kart__liste` with ✓ pseudo-element checkmarks.
+- **2-col grid for inner pages**: `grid-template-columns: repeat(2, 1fr)` at 900px+, last odd card spans full width via `article:last-child { grid-column: 1 / -1 }`.
+- **Ekip grid responsive**: `.ekip-grid` uses `repeat(1,1fr)` → `repeat(2,1fr)` at 600px → `repeat(3,1fr)` at 1024px.
+- **Misyon/Vizyon block**: Use `.misyon-vizyon` section with `.misyon-vizyon__inner` (1-col → 2-col at 768px). Cards use left green border and white bg.
+- **Etiket (tag) component**: `.etiket` class for small pill badges. Light green bg, dark green text, rounded, small font.
+- **Section headings**: `.section__baslik` (centered h2) + `.section__alt-baslik` (centered subtitle p) pattern for inner pages.
+- **Form JS pattern**: Separate IIFE in `assets/js/form.js`. Use `validateField(field)` helper that reads `id` to find `error-<id>` span. Set `aria-invalid` for accessibility. On success: hide form, show `#form-success` div.
+- **Contact grid**: `.iletisim-grid` uses 1-col mobile → 2-col at 800px (`align-items: start`). Info list uses `.iletisim-bilgi-listesi` with flex row items (icon + text).
+- **Google Maps embed**: Use `<div class="maps-placeholder"><iframe …></div>`. Set border-radius on wrapper, not iframe. Use `loading="lazy"` on iframe.
+
+---
+
+## 2026-03-09 - US-002: index.html — Hero bölümü ve sayfa iskelet yapısı
+
+- **Created**: `index.html` with full page structure (nav, hero, services overview, team overview, contact CTA, footer)
+- **Hero section**: Full-screen (`min-height: 100vh`), green gradient background, white text, centered content, two CTA buttons
+- **Nav active link**: `<a href="index.html" class="active">` set correctly
+- **CSS added**: `.hero`, `.hero__content`, `.hero__subtitle`, `.hero__actions`, `.hero__cta-section`, `.cards-grid`, `.card__icon` rules appended to `assets/css/styles.css`
+- **Script**: `assets/js/nav.js` included just before `</body>`
+- **Test script**: `test-us002.sh` — 10 acceptance criteria checks, all passing
+- **Files changed**: `index.html` (new), `assets/css/styles.css` (hero styles appended), `test-us002.sh` (new)
+- **Commit**: `94942fb` feat: US-002 - index.html — Hero bölümü ve sayfa iskelet yapısı
+- **Learnings**: macOS `grep` doesn't support `-P`; use `-E`. Per-story test scripts must not use `set -e` at top level when using `check()` pattern.
+
+---
+
+## 2026-03-10 - US-004: index.html — Ekip özeti ve İletişim CTA bölümleri
+
+- **Updated**: Team section in `index.html` — changed class from `class="section"` to `class="section ekip-ozet"`, added proper doctor card classes
+- **Doctor cards**: 3 cards with `class="card doktor-kart"`, each has `.doktor-kart__foto` (placehold.co img), `.doktor-kart__isim`, `.doktor-kart__unvan`, `.doktor-kart__deneyim`
+- **"Tüm Ekibimiz" button**: Link to `ekibimiz.html` with `class="btn-primary"`
+- **Contact CTA**: Changed from `.hero__cta-section` to `.iletisim-cta`, dark green bg (`var(--color-primary-dark)`), white text, btn-primary linking to `iletisim.html`
+- **CSS added**: `.ekip-ozet`, `.ekip-ozet__grid`, `.ekip-ozet__cta`, `.doktor-kart`, `.doktor-kart__foto/__isim/__unvan/__deneyim`, `.iletisim-cta`, `.iletisim-cta__actions` + responsive rules
+- **Test script**: `test-us004.sh` — 14 acceptance criteria checks, all passing
+- **Files changed**: `index.html` (team + CTA sections updated), `assets/css/styles.css` (ekip-ozet + iletisim-cta styles appended), `test-us004.sh` (new)
+- **Commit**: `740d04e` feat: US-004 - index.html — Ekip özeti ve İletişim CTA bölümleri
+- **Learnings**: When overriding btn styles inside dark-bg sections, scope by parent selector (`.iletisim-cta .btn-primary`). placehold.co format: `WxH/bgHex/textHex?text=Label`.
+
+---
+
+## 2026-03-10 - US-005: hizmetler.html — Hizmetler sayfası (tüm 5 hizmet)
+
+- **Created**: `hizmetler.html` with full page structure (nav, hero-mini, 5 service cards, CTA, footer)
+- **Nav active link**: `<a href="hizmetler.html" class="active">` set correctly
+- **Hero mini**: `.hero-mini` section, 300px height, green gradient, Turkish subtitle
+- **5 service cards**: `.hizmet-detay-kart` with emoji icon, title, 2-3 sentence description, `<ul>` list of 5 items each
+  - 🩺 Genel Muayene
+  - 💉 Aşılama ve Koruyucu Sağlık
+  - 🔬 Cerrahi Operasyonlar
+  - 🦷 Diş Tedavisi
+  - 🚨 Acil Servis (with red accent `.hizmet-detay-kart--acil`)
+- **Layout**: Single column mobile, 2-column grid at 900px+, last card spans full width
+- **CSS added**: `.hero-mini` (300px height), `.hizmet-detay-kart`, `.hizmetler-detay__grid`, `.hizmetler-detay__cta` + responsive rules
+- **Test script**: `test-us005.sh` — 18 acceptance criteria checks, all passing
+- **Files changed**: `hizmetler.html` (new), `assets/css/styles.css` (hero-mini + hizmet-detay-kart styles), `test-us005.sh` (new)
+- **Commit**: `76077db` feat: US-005 - hizmetler.html — Hizmetler sayfası (tüm 5 hizmet)
+- **Learnings**: For inner pages, use `.hero-mini` instead of full hero. Use `article:last-child { grid-column: 1 / -1 }` to span odd card in 2-col grid.
+
+---
+
+## 2026-03-10 - US-006: ekibimiz.html — Ekip sayfası (veteriner doktorlar)
+
+- **Created**: `ekibimiz.html` with full page structure (nav, hero-mini, misyon/vizyon, 5 doctor cards, CTA, footer)
+- **Nav active link**: `<a href="ekibimiz.html" class="active">` set correctly
+- **Hero mini**: `.hero-mini` section, "Ekibimiz" title, Turkish subtitle
+- **Misyon/Vizyon section**: 2-card grid with `.misyon-vizyon__kart`, left green border, icon, title, description text
+- **5 doctor cards**: `.doktor-profil-kart` with photo, name, title, specialization, biography, and tag pills
+  - Dr. Ayşe Kaya — Küçük Hayvan Cerrahisi
+  - Dr. Mehmet Yılmaz — İç Hastalıklar ve Dermatoloji
+  - Dr. Zeynep Demir — Diş Hekimliği ve Ağız Sağlığı
+  - Dr. Can Öztürk — Aşılama ve Önleyici Tıp
+  - Dr. Elif Şahin — Egzotik Hayvanlar ve Kuşlar
+- **Grid layout**: `.ekip-grid` — 1-col mobile, 2-col at 600px (tablet), 3-col at 1024px (desktop)
+- **CSS added**: `.misyon-vizyon`, `.misyon-vizyon__inner/__kart/__ikon/__baslik/__metin`, `.ekip-grid`, `.doktor-profil-kart` + all sub-elements + `.etiket` + `.section__baslik/__alt-baslik`
+- **Test script**: `test-us006.sh` — 18 acceptance criteria checks, all passing
+- **Files changed**: `ekibimiz.html` (new), `assets/css/styles.css` (misyon-vizyon + ekip-grid + doktor-profil-kart), `test-us006.sh` (new)
+- **Commit**: `cf3674f` feat: US-006 - ekibimiz.html — Ekip sayfası (veteriner doktorlar)
+- **Learnings**: `.doktor-profil-kart` is richer than index-page `.doktor-kart` — uses full img, biyografi, etiket pills. `.etiket` pill component reusable across pages. `.section__baslik` + `.section__alt-baslik` pattern for consistent inner-page headings.
+
+---
+
+## 2026-03-10 - US-007: iletisim.html — İletişim formu ve Google Maps placeholder
+
+- **Created**: `iletisim.html` with full page structure (nav, hero-mini, iletisim-grid, footer)
+- **Nav active link**: `<a href="iletisim.html" class="active">` set correctly
+- **Hero mini**: `.hero-mini` section, "İletişim" title, Turkish subtitle
+- **Contact form**: `<form id="iletisim-form">` with 4 required fields (ad-soyad text, eposta email, telefon tel, mesaj textarea) + submit button `.btn-primary`
+- **Form success message**: `<div id="form-success" class="form-success">` — hidden by default, shown after successful submit
+- **Client-side validation**: All fields validated on blur and on submit; first invalid field focused; error spans per field
+- **Form JS**: `assets/js/form.js` — IIFE, `validateField()` helper, `handleFormSubmit()` submit handler, `init()` on DOMContentLoaded
+- **Contact info**: Address (Kadıköy, İstanbul), phone ((0212) 000 00 00), email (info@vetklinik.com), working hours
+- **Google Maps placeholder**: `.maps-placeholder` wrapper div with `<iframe>` using Google Maps embed URL, `loading="lazy"`, `border-radius` on wrapper
+- **2-col layout**: `.iletisim-grid` — 1-col mobile, 2-col at 800px (form left, info+map right)
+- **CSS added**: `.iletisim-grid`, `.iletisim-grid__baslik`, `.form-group`, `.form-group input/textarea`, `.form-required`, `.form-error`, `.form-success`, `.iletisim-bilgi-listesi`, `.maps-placeholder` + responsive
+- **Test script**: `test-us007.sh` — 23 acceptance criteria checks, all passing
+- **Files changed**: `iletisim.html` (new), `assets/js/form.js` (new), `assets/css/styles.css` (iletisim styles appended), `test-us007.sh` (new)
+- **Commit**: `5c331fe` feat: US-007 - iletisim.html — İletişim formu ve Google Maps placeholder
+- **Learnings**: Form JS as separate IIFE file keeps HTML clean. Use `aria-invalid` + role="alert" on error spans for accessibility. `.maps-placeholder` wrapper handles border-radius; iframe fills 100% width inside.
+
+---
+
+## 2026-03-10 - US-008: Cross-page entegrasyon: nav aktif linkler ve sayfa geçişleri doğrulaması
+
+- **Verified**: All 4 HTML pages have correct structure — charset, viewport, styles.css, nav.js, nav element, footer
+- **Active links confirmed**: Each page's nav has `class="active"` on the correct link (index→Ana Sayfa, hizmetler→Hizmetler, ekibimiz→Ekibimiz, iletisim→İletişim)
+- **No broken hrefs**: All local `href` values resolve to existing files; no 404-able links
+- **Unique titles**: Each page has a page-specific Turkish `<title>` tag
+- **Test script**: `test-us008.sh` — 48 acceptance criteria checks (12 per page × 4 pages), all passing
+- **No fixes needed**: All previously implemented pages were already compliant
+- **Files changed**: `test-us008.sh` (new)
+- **Commit**: `9181be2` feat: US-008 - Cross-page entegrasyon: nav aktif linkler ve sayfa geçişleri doğrulaması
+- **Learnings**: Integration test using grep patterns can validate cross-page consistency; AC7 (active class) uses alternating `href=..class=active` OR `class=active..href=` grep pattern to handle attribute ordering.
+
+---
