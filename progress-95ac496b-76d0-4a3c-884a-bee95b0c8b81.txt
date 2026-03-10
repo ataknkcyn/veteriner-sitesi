@@ -11,15 +11,19 @@ Started: 2026-03-09
 - **Nav script**: Always include `<script src="assets/js/nav.js"></script>` just before `</body>`.
 - **macOS grep**: Use `-E` flag for extended regex, NOT `-P` (Perl regex not available on macOS).
 - **Test structure**: Per-story test scripts named `test-us00N.sh`. Do NOT use `set -euo pipefail` — use manual `check()` pattern instead to capture exit codes properly.
-- **CSS structure**: Append new sections to `styles.css` using `cat >>`. File has: Reset → Typography → Layout → Nav → Buttons → Cards → Footer → Responsive → Hero → Cards Grid → Hizmetler Özet → Ekip Özet → İletişim CTA → Hero Mini → Hizmetler Detay.
+- **CSS structure**: Append new sections to `styles.css` using `cat >>`. File has: Reset → Typography → Layout → Nav → Buttons → Cards → Footer → Responsive → Hero → Cards Grid → Hizmetler Özet → Ekip Özet → İletişim CTA → Hero Mini → Hizmetler Detay → Misyon/Vizyon → Ekip Grid → Doktor Profil Kart.
 - **Color palette**: Primary green `#2e7d32`, light `#4caf50`, dark `#1b5e20`. White `#ffffff`.
 - **Section classes**: Each section has a semantic class (e.g., `ekip-ozet`, `iletisim-cta`) plus `.section` for padding. Use BEM-like naming: `section__subcomponent`.
-- **Doctor cards**: Use `class="card doktor-kart"` — combining base `.card` with BEM modifier `.doktor-kart`. Inner elements: `.doktor-kart__foto`, `.doktor-kart__isim`, `.doktor-kart__unvan`.
+- **Doctor cards**: Use `class="card doktor-kart"` on index.html. On ekibimiz.html use `class="doktor-profil-kart"` (full-detail card). Inner: `__foto-wrapper`, `__foto`, `__icerik`, `__isim`, `__unvan`, `__uzmanlik`, `__biyografi`, `__etiketler`.
 - **CTA sections on dark bg**: Override `.btn-primary` inside dark section: white bg, dark text. Override `.btn-secondary`: white border, white text.
 - **placehold.co for imgs**: Use `https://placehold.co/WxH/bgcolor/textcolor?text=Label` for placeholder images.
 - **Hero Mini pattern**: For inner pages, use `.hero-mini` (300px height green gradient) instead of full `.hero` (min-height: 100vh). Hero mini has `.hero-mini__content`, `.hero-mini__title`, `.hero-mini__subtitle`.
 - **Service detail cards**: `.hizmet-detay-kart` uses flexbox (icon + content). Modifier `.hizmet-detay-kart--acil` for red accent. List uses `.hizmet-detay-kart__liste` with ✓ pseudo-element checkmarks.
 - **2-col grid for inner pages**: `grid-template-columns: repeat(2, 1fr)` at 900px+, last odd card spans full width via `article:last-child { grid-column: 1 / -1 }`.
+- **Ekip grid responsive**: `.ekip-grid` uses `repeat(1,1fr)` → `repeat(2,1fr)` at 600px → `repeat(3,1fr)` at 1024px.
+- **Misyon/Vizyon block**: Use `.misyon-vizyon` section with `.misyon-vizyon__inner` (1-col → 2-col at 768px). Cards use left green border and white bg.
+- **Etiket (tag) component**: `.etiket` class for small pill badges. Light green bg, dark green text, rounded, small font.
+- **Section headings**: `.section__baslik` (centered h2) + `.section__alt-baslik` (centered subtitle p) pattern for inner pages.
 
 ---
 
@@ -68,5 +72,26 @@ Started: 2026-03-09
 - **Files changed**: `hizmetler.html` (new), `assets/css/styles.css` (hero-mini + hizmet-detay-kart styles), `test-us005.sh` (new)
 - **Commit**: `76077db` feat: US-005 - hizmetler.html — Hizmetler sayfası (tüm 5 hizmet)
 - **Learnings**: For inner pages, use `.hero-mini` instead of full hero. Use `article:last-child { grid-column: 1 / -1 }` to span odd card in 2-col grid.
+
+---
+
+## 2026-03-10 - US-006: ekibimiz.html — Ekip sayfası (veteriner doktorlar)
+
+- **Created**: `ekibimiz.html` with full page structure (nav, hero-mini, misyon/vizyon, 5 doctor cards, CTA, footer)
+- **Nav active link**: `<a href="ekibimiz.html" class="active">` set correctly
+- **Hero mini**: `.hero-mini` section, "Ekibimiz" title, Turkish subtitle
+- **Misyon/Vizyon section**: 2-card grid with `.misyon-vizyon__kart`, left green border, icon, title, description text
+- **5 doctor cards**: `.doktor-profil-kart` with photo, name, title, specialization, biography, and tag pills
+  - Dr. Ayşe Kaya — Küçük Hayvan Cerrahisi
+  - Dr. Mehmet Yılmaz — İç Hastalıklar ve Dermatoloji
+  - Dr. Zeynep Demir — Diş Hekimliği ve Ağız Sağlığı
+  - Dr. Can Öztürk — Aşılama ve Önleyici Tıp
+  - Dr. Elif Şahin — Egzotik Hayvanlar ve Kuşlar
+- **Grid layout**: `.ekip-grid` — 1-col mobile, 2-col at 600px (tablet), 3-col at 1024px (desktop)
+- **CSS added**: `.misyon-vizyon`, `.misyon-vizyon__inner/__kart/__ikon/__baslik/__metin`, `.ekip-grid`, `.doktor-profil-kart` + all sub-elements + `.etiket` + `.section__baslik/__alt-baslik`
+- **Test script**: `test-us006.sh` — 18 acceptance criteria checks, all passing
+- **Files changed**: `ekibimiz.html` (new), `assets/css/styles.css` (misyon-vizyon + ekip-grid + doktor-profil-kart), `test-us006.sh` (new)
+- **Commit**: `cf3674f` feat: US-006 - ekibimiz.html — Ekip sayfası (veteriner doktorlar)
+- **Learnings**: `.doktor-profil-kart` is richer than index-page `.doktor-kart` — uses full img, biyografi, etiket pills. `.etiket` pill component reusable across pages. `.section__baslik` + `.section__alt-baslik` pattern for consistent inner-page headings.
 
 ---
