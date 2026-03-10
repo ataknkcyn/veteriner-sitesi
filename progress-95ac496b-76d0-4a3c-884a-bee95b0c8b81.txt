@@ -11,7 +11,7 @@ Started: 2026-03-09
 - **Nav script**: Always include `<script src="assets/js/nav.js"></script>` just before `</body>`.
 - **macOS grep**: Use `-E` flag for extended regex, NOT `-P` (Perl regex not available on macOS).
 - **Test structure**: Per-story test scripts named `test-us00N.sh`. Do NOT use `set -euo pipefail` — use manual `check()` pattern instead to capture exit codes properly.
-- **CSS structure**: Append new sections to `styles.css` using `cat >>`. File has: Reset → Typography → Layout → Nav → Buttons → Cards → Footer → Responsive → Hero → Cards Grid → Hizmetler Özet → Ekip Özet → İletişim CTA → Hero Mini → Hizmetler Detay → Misyon/Vizyon → Ekip Grid → Doktor Profil Kart.
+- **CSS structure**: Append new sections to `styles.css` using `cat >>`. File has: Reset → Typography → Layout → Nav → Buttons → Cards → Footer → Responsive → Hero → Cards Grid → Hizmetler Özet → Ekip Özet → İletişim CTA → Hero Mini → Hizmetler Detay → Misyon/Vizyon → Ekip Grid → Doktor Profil Kart → İletişim Sayfası.
 - **Color palette**: Primary green `#2e7d32`, light `#4caf50`, dark `#1b5e20`. White `#ffffff`.
 - **Section classes**: Each section has a semantic class (e.g., `ekip-ozet`, `iletisim-cta`) plus `.section` for padding. Use BEM-like naming: `section__subcomponent`.
 - **Doctor cards**: Use `class="card doktor-kart"` on index.html. On ekibimiz.html use `class="doktor-profil-kart"` (full-detail card). Inner: `__foto-wrapper`, `__foto`, `__icerik`, `__isim`, `__unvan`, `__uzmanlik`, `__biyografi`, `__etiketler`.
@@ -24,6 +24,9 @@ Started: 2026-03-09
 - **Misyon/Vizyon block**: Use `.misyon-vizyon` section with `.misyon-vizyon__inner` (1-col → 2-col at 768px). Cards use left green border and white bg.
 - **Etiket (tag) component**: `.etiket` class for small pill badges. Light green bg, dark green text, rounded, small font.
 - **Section headings**: `.section__baslik` (centered h2) + `.section__alt-baslik` (centered subtitle p) pattern for inner pages.
+- **Form JS pattern**: Separate IIFE in `assets/js/form.js`. Use `validateField(field)` helper that reads `id` to find `error-<id>` span. Set `aria-invalid` for accessibility. On success: hide form, show `#form-success` div.
+- **Contact grid**: `.iletisim-grid` uses 1-col mobile → 2-col at 800px (`align-items: start`). Info list uses `.iletisim-bilgi-listesi` with flex row items (icon + text).
+- **Google Maps embed**: Use `<div class="maps-placeholder"><iframe …></div>`. Set border-radius on wrapper, not iframe. Use `loading="lazy"` on iframe.
 
 ---
 
@@ -93,5 +96,25 @@ Started: 2026-03-09
 - **Files changed**: `ekibimiz.html` (new), `assets/css/styles.css` (misyon-vizyon + ekip-grid + doktor-profil-kart), `test-us006.sh` (new)
 - **Commit**: `cf3674f` feat: US-006 - ekibimiz.html — Ekip sayfası (veteriner doktorlar)
 - **Learnings**: `.doktor-profil-kart` is richer than index-page `.doktor-kart` — uses full img, biyografi, etiket pills. `.etiket` pill component reusable across pages. `.section__baslik` + `.section__alt-baslik` pattern for consistent inner-page headings.
+
+---
+
+## 2026-03-10 - US-007: iletisim.html — İletişim formu ve Google Maps placeholder
+
+- **Created**: `iletisim.html` with full page structure (nav, hero-mini, iletisim-grid, footer)
+- **Nav active link**: `<a href="iletisim.html" class="active">` set correctly
+- **Hero mini**: `.hero-mini` section, "İletişim" title, Turkish subtitle
+- **Contact form**: `<form id="iletisim-form">` with 4 required fields (ad-soyad text, eposta email, telefon tel, mesaj textarea) + submit button `.btn-primary`
+- **Form success message**: `<div id="form-success" class="form-success">` — hidden by default, shown after successful submit
+- **Client-side validation**: All fields validated on blur and on submit; first invalid field focused; error spans per field
+- **Form JS**: `assets/js/form.js` — IIFE, `validateField()` helper, `handleFormSubmit()` submit handler, `init()` on DOMContentLoaded
+- **Contact info**: Address (Kadıköy, İstanbul), phone ((0212) 000 00 00), email (info@vetklinik.com), working hours
+- **Google Maps placeholder**: `.maps-placeholder` wrapper div with `<iframe>` using Google Maps embed URL, `loading="lazy"`, `border-radius` on wrapper
+- **2-col layout**: `.iletisim-grid` — 1-col mobile, 2-col at 800px (form left, info+map right)
+- **CSS added**: `.iletisim-grid`, `.iletisim-grid__baslik`, `.form-group`, `.form-group input/textarea`, `.form-required`, `.form-error`, `.form-success`, `.iletisim-bilgi-listesi`, `.maps-placeholder` + responsive
+- **Test script**: `test-us007.sh` — 23 acceptance criteria checks, all passing
+- **Files changed**: `iletisim.html` (new), `assets/js/form.js` (new), `assets/css/styles.css` (iletisim styles appended), `test-us007.sh` (new)
+- **Commit**: `5c331fe` feat: US-007 - iletisim.html — İletişim formu ve Google Maps placeholder
+- **Learnings**: Form JS as separate IIFE file keeps HTML clean. Use `aria-invalid` + role="alert" on error spans for accessibility. `.maps-placeholder` wrapper handles border-radius; iframe fills 100% width inside.
 
 ---
