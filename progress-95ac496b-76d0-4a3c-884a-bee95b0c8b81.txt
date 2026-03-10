@@ -1,0 +1,49 @@
+# Progress Log
+Run: 95ac496b-76d0-4a3c-884a-bee95b0c8b81
+Task: Veteriner klinik websitesi — Vanilla HTML/CSS/JS, 4 sayfa, Türkçe içerik
+Started: 2026-03-09
+
+## Codebase Patterns
+
+- **Static HTML**: No build step. Validate with `bash test.sh` (23 general checks) and per-story `test-us00N.sh`.
+- **CSS Variables**: All colors/spacing in `:root` block in `assets/css/styles.css`. Use `var(--color-primary)` etc.
+- **Nav template**: `nav-template.html` has copy-paste nav+footer. Set `class="active"` on current page's `<a>` tag.
+- **Nav script**: Always include `<script src="assets/js/nav.js"></script>` just before `</body>`.
+- **macOS grep**: Use `-E` flag for extended regex, NOT `-P` (Perl regex not available on macOS).
+- **Test structure**: Per-story test scripts named `test-us00N.sh`. Do NOT use `set -euo pipefail` — use manual `check()` pattern instead to capture exit codes properly.
+- **CSS structure**: Append new sections to `styles.css` using `cat >>`. File has: Reset → Typography → Layout → Nav → Buttons → Cards → Footer → Responsive → Hero → Cards Grid → Hizmetler Özet → Ekip Özet → İletişim CTA.
+- **Color palette**: Primary green `#2e7d32`, light `#4caf50`, dark `#1b5e20`. White `#ffffff`.
+- **Section classes**: Each section has a semantic class (e.g., `ekip-ozet`, `iletisim-cta`) plus `.section` for padding. Use BEM-like naming: `section__subcomponent`.
+- **Doctor cards**: Use `class="card doktor-kart"` — combining base `.card` with BEM modifier `.doktor-kart`. Inner elements: `.doktor-kart__foto`, `.doktor-kart__isim`, `.doktor-kart__unvan`.
+- **CTA sections on dark bg**: Override `.btn-primary` inside dark section: white bg, dark text. Override `.btn-secondary`: white border, white text.
+- **placehold.co for imgs**: Use `https://placehold.co/WxH/bgcolor/textcolor?text=Label` for placeholder images.
+
+---
+
+## 2026-03-09 - US-002: index.html — Hero bölümü ve sayfa iskelet yapısı
+
+- **Created**: `index.html` with full page structure (nav, hero, services overview, team overview, contact CTA, footer)
+- **Hero section**: Full-screen (`min-height: 100vh`), green gradient background, white text, centered content, two CTA buttons
+- **Nav active link**: `<a href="index.html" class="active">` set correctly
+- **CSS added**: `.hero`, `.hero__content`, `.hero__subtitle`, `.hero__actions`, `.hero__cta-section`, `.cards-grid`, `.card__icon` rules appended to `assets/css/styles.css`
+- **Script**: `assets/js/nav.js` included just before `</body>`
+- **Test script**: `test-us002.sh` — 10 acceptance criteria checks, all passing
+- **Files changed**: `index.html` (new), `assets/css/styles.css` (hero styles appended), `test-us002.sh` (new)
+- **Commit**: `94942fb` feat: US-002 - index.html — Hero bölümü ve sayfa iskelet yapısı
+- **Learnings**: macOS `grep` doesn't support `-P`; use `-E`. Per-story test scripts must not use `set -e` at top level when using `check()` pattern.
+
+---
+
+## 2026-03-10 - US-004: index.html — Ekip özeti ve İletişim CTA bölümleri
+
+- **Updated**: Team section in `index.html` — changed class from `class="section"` to `class="section ekip-ozet"`, added proper doctor card classes
+- **Doctor cards**: 3 cards with `class="card doktor-kart"`, each has `.doktor-kart__foto` (placehold.co img), `.doktor-kart__isim`, `.doktor-kart__unvan`, `.doktor-kart__deneyim`
+- **"Tüm Ekibimiz" button**: Link to `ekibimiz.html` with `class="btn-primary"`
+- **Contact CTA**: Changed from `.hero__cta-section` to `.iletisim-cta`, dark green bg (`var(--color-primary-dark)`), white text, btn-primary linking to `iletisim.html`
+- **CSS added**: `.ekip-ozet`, `.ekip-ozet__grid`, `.ekip-ozet__cta`, `.doktor-kart`, `.doktor-kart__foto/__isim/__unvan/__deneyim`, `.iletisim-cta`, `.iletisim-cta__actions` + responsive rules
+- **Test script**: `test-us004.sh` — 14 acceptance criteria checks, all passing
+- **Files changed**: `index.html` (team + CTA sections updated), `assets/css/styles.css` (ekip-ozet + iletisim-cta styles appended), `test-us004.sh` (new)
+- **Commit**: `740d04e` feat: US-004 - index.html — Ekip özeti ve İletişim CTA bölümleri
+- **Learnings**: When overriding btn styles inside dark-bg sections, scope by parent selector (`.iletisim-cta .btn-primary`). placehold.co format: `WxH/bgHex/textHex?text=Label`.
+
+---
