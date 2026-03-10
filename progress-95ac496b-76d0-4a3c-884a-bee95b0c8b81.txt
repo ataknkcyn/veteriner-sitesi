@@ -118,3 +118,17 @@ Started: 2026-03-09
 - **Learnings**: Form JS as separate IIFE file keeps HTML clean. Use `aria-invalid` + role="alert" on error spans for accessibility. `.maps-placeholder` wrapper handles border-radius; iframe fills 100% width inside.
 
 ---
+
+## 2026-03-10 - US-008: Cross-page entegrasyon: nav aktif linkler ve sayfa geçişleri doğrulaması
+
+- **Verified**: All 4 HTML pages have correct structure — charset, viewport, styles.css, nav.js, nav element, footer
+- **Active links confirmed**: Each page's nav has `class="active"` on the correct link (index→Ana Sayfa, hizmetler→Hizmetler, ekibimiz→Ekibimiz, iletisim→İletişim)
+- **No broken hrefs**: All local `href` values resolve to existing files; no 404-able links
+- **Unique titles**: Each page has a page-specific Turkish `<title>` tag
+- **Test script**: `test-us008.sh` — 48 acceptance criteria checks (12 per page × 4 pages), all passing
+- **No fixes needed**: All previously implemented pages were already compliant
+- **Files changed**: `test-us008.sh` (new)
+- **Commit**: `9181be2` feat: US-008 - Cross-page entegrasyon: nav aktif linkler ve sayfa geçişleri doğrulaması
+- **Learnings**: Integration test using grep patterns can validate cross-page consistency; AC7 (active class) uses alternating `href=..class=active` OR `class=active..href=` grep pattern to handle attribute ordering.
+
+---
