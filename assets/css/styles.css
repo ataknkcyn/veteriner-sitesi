@@ -408,3 +408,52 @@ p  { margin-bottom: 1rem; }
     max-width: 280px;
   }
 }
+
+/* ============================================================
+   Hizmetler Özet Section (US-003)
+   ============================================================ */
+.hizmetler-ozet__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 2.5rem;
+}
+
+.hizmet-kart {
+  display: flex;
+  flex-direction: column;
+}
+
+.hizmet-kart p {
+  flex: 1;
+}
+
+.hizmet-kart__link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: color var(--transition);
+}
+
+.hizmet-kart__link:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+.hizmetler-ozet__cta {
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .hizmetler-ozet__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .hizmetler-ozet__grid {
+    grid-template-columns: 1fr;
+  }
+}
