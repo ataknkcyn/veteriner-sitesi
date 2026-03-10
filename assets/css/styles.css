@@ -457,3 +457,130 @@ p  { margin-bottom: 1rem; }
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================
+   Ekip Özeti Section (US-004)
+   ============================================================ */
+.ekip-ozet {
+  background-color: var(--color-bg);
+}
+
+.ekip-ozet__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 2.5rem;
+}
+
+.ekip-ozet__cta {
+  text-align: center;
+}
+
+.doktor-kart {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.doktor-kart__foto {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border: 3px solid var(--color-primary-light);
+}
+
+.doktor-kart__isim {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin-bottom: 0.25rem;
+}
+
+.doktor-kart__unvan {
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.doktor-kart__deneyim {
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .ekip-ozet__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .ekip-ozet__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   İletişim CTA Section (US-004)
+   ============================================================ */
+.iletisim-cta {
+  background-color: var(--color-primary-dark);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.iletisim-cta h2 {
+  color: var(--color-white);
+  margin-bottom: 1rem;
+}
+
+.iletisim-cta p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.05rem;
+  margin-bottom: 0;
+}
+
+.iletisim-cta__actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.iletisim-cta .btn-primary {
+  background-color: var(--color-white);
+  color: var(--color-primary-dark);
+  border-color: var(--color-white);
+}
+
+.iletisim-cta .btn-primary:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.iletisim-cta .btn-secondary {
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.iletisim-cta .btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: var(--color-white);
+}
+
+@media (max-width: 480px) {
+  .iletisim-cta__actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .iletisim-cta__actions .btn-primary,
+  .iletisim-cta__actions .btn-secondary {
+    width: 100%;
+    max-width: 280px;
+  }
+}
